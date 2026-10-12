@@ -31,7 +31,7 @@ public abstract class ItemFrameMixin extends HangingEntity {
     private void onDropItem(ServerLevel level, Entity causedBy, boolean withFrame, CallbackInfo ci) {
         ItemStack item = getItem();
         if (!fixed && !item.isEmpty() && causedBy instanceof LivingEntity criminal && causedBy.level() instanceof ServerLevel serverLevel) {
-            Config.Server.CRIME_FOR_LOOTING_ITEM_FRAME.get().getCrime().ifPresent(crime -> {
+            Config.Synced.CRIME_FOR_LOOTING_ITEM_FRAME.get().getCrime().ifPresent(crime -> {
                 crime.commit(serverLevel, criminal, blockPosition());
             });
         }

@@ -58,17 +58,17 @@ public enum Crime implements ReputationEventType, StringRepresentable {
 
     public int getMajorNegativeChange() {
         return switch (this) {
-            case LIGHT -> Config.Server.PUNISHMENT_LIGHT_MAJOR_NEGATIVE.get();
-            case MEDIUM -> Config.Server.PUNISHMENT_MEDIUM_MAJOR_NEGATIVE.get();
-            case HEAVY -> Config.Server.PUNISHMENT_HEAVY_MAJOR_NEGATIVE.get();
+            case LIGHT -> Config.Synced.PUNISHMENT_LIGHT_MAJOR_NEGATIVE.get();
+            case MEDIUM -> Config.Synced.PUNISHMENT_MEDIUM_MAJOR_NEGATIVE.get();
+            case HEAVY -> Config.Synced.PUNISHMENT_HEAVY_MAJOR_NEGATIVE.get();
         };
     }
 
     public int getMinorNegativeChange() {
         return switch (this) {
-            case LIGHT -> Config.Server.PUNISHMENT_LIGHT_MINOR_NEGATIVE.get();
-            case MEDIUM -> Config.Server.PUNISHMENT_MEDIUM_MINOR_NEGATIVE.get();
-            case HEAVY -> Config.Server.PUNISHMENT_HEAVY_MINOR_NEGATIVE.get();
+            case LIGHT -> Config.Synced.PUNISHMENT_LIGHT_MINOR_NEGATIVE.get();
+            case MEDIUM -> Config.Synced.PUNISHMENT_MEDIUM_MINOR_NEGATIVE.get();
+            case HEAVY -> Config.Synced.PUNISHMENT_HEAVY_MINOR_NEGATIVE.get();
         };
     }
 
@@ -81,7 +81,7 @@ public enum Crime implements ReputationEventType, StringRepresentable {
     }
 
     public boolean isOverGuardAttackThreshold() {
-        return Config.Server.GUARD_ATTACK_THRESHOLD.get().getCrime()
+        return Config.Synced.GUARD_ATTACK_THRESHOLD.get().getCrime()
                 .map(crime -> this.ordinal() >= crime.ordinal())
                 .orElse(false);
     }
@@ -99,11 +99,11 @@ public enum Crime implements ReputationEventType, StringRepresentable {
     // --
 
     public Outcome commit(ServerLevel level, LivingEntity criminal, BlockPos crimeTargetPosition) {
-        if (Config.Server.HERO_OF_THE_VILLAGE_CAN_COMMIT_CRIMES.get() && criminal.hasEffect(MobEffects.HERO_OF_THE_VILLAGE)) {
+        if (Config.Synced.HERO_OF_THE_VILLAGE_CAN_COMMIT_CRIMES.get() && criminal.hasEffect(MobEffects.HERO_OF_THE_VILLAGE)) {
             return Outcome.NONE;
         }
 
-        if (Config.Server.CRIME_ONLY_IN_PROTECTED_STRUCTURE.get() && !isInProtectedStructure(level, crimeTargetPosition)) {
+        if (Config.Synced.CRIME_ONLY_IN_PROTECTED_STRUCTURE.get() && !isInProtectedStructure(level, crimeTargetPosition)) {
             return Outcome.NONE;
         }
 
@@ -125,7 +125,7 @@ public enum Crime implements ReputationEventType, StringRepresentable {
         PlatformHelper.fireCrimeCommitedEvent(criminal, this, witnesses);
 
         if (criminal instanceof ServerPlayer player) {
-            if (Config.Server.CRIME_SHOW_MESSAGE.get()) {
+            if (Config.Synced.CRIME_SHOW_MESSAGE.get()) {
                 player.sendOverlayMessage(Component.translatable("gui.thief.crime_commited." + getName()));
             }
             player.awardStat(getStat());
@@ -149,7 +149,7 @@ public enum Crime implements ReputationEventType, StringRepresentable {
     // --
 
     public static PotentialCrime fromBlockStateBreaking(Player player, BlockPos pos, BlockState state) {
-        if (!Config.Server.CRIME_FOR_BREAKING_PROTECTED_BLOCKS.get()) return PotentialCrime.NONE;
+        if (!Config.Synced.CRIME_FOR_BREAKING_PROTECTED_BLOCKS.get()) return PotentialCrime.NONE;
         // Reverse order to select heaviest offense if added to multiple tags:
         if (state.is(Thief.Tags.Blocks.BREAK_PROTECTED_HEAVY)) return PotentialCrime.HEAVY;
         if (state.is(Thief.Tags.Blocks.BREAK_PROTECTED_MEDIUM)) return PotentialCrime.MEDIUM;
@@ -158,7 +158,7 @@ public enum Crime implements ReputationEventType, StringRepresentable {
     }
 
     public static PotentialCrime fromBlockStateInteracting(Player player, BlockPos pos, BlockState state) {
-        if (!Config.Server.CRIME_FOR_INTERACTING_WITH_PROTECTED_BLOCKS.get()) return PotentialCrime.NONE;
+        if (!Config.Synced.CRIME_FOR_INTERACTING_WITH_PROTECTED_BLOCKS.get()) return PotentialCrime.NONE;
         // Reverse order to select heaviest offense if added to multiple tags:
         if (state.is(Thief.Tags.Blocks.INTERACT_PROTECTED_HEAVY)) return PotentialCrime.HEAVY;
         if (state.is(Thief.Tags.Blocks.INTERACT_PROTECTED_MEDIUM)) return PotentialCrime.MEDIUM;
@@ -167,7 +167,7 @@ public enum Crime implements ReputationEventType, StringRepresentable {
     }
 
     public static PotentialCrime fromKilling(Player player, LivingEntity target) {
-        if (!Config.Server.CRIME_FOR_KILLING_PROTECTED_ENTITIES.get()) return PotentialCrime.NONE;
+        if (!Config.Synced.CRIME_FOR_KILLING_PROTECTED_ENTITIES.get()) return PotentialCrime.NONE;
         // Reverse order to select heaviest offense if added to multiple tags:
         if (target.is(Thief.Tags.EntityTypes.KILLING_PROTECTED_HEAVY)) return PotentialCrime.HEAVY;
         if (target.is(Thief.Tags.EntityTypes.KILLING_PROTECTED_MEDIUM)) return PotentialCrime.MEDIUM;
@@ -176,7 +176,7 @@ public enum Crime implements ReputationEventType, StringRepresentable {
     }
 
     public static PotentialCrime fromPickingUp(ServerPlayer player, LivingEntity target) {
-        if (!Config.Server.CRIME_FOR_PICKING_UP_PROTECTED_ENTITIES.get()) return PotentialCrime.NONE;
+        if (!Config.Synced.CRIME_FOR_PICKING_UP_PROTECTED_ENTITIES.get()) return PotentialCrime.NONE;
         // Reverse order to select heaviest offense if added to multiple tags:
         if (target.is(Thief.Tags.EntityTypes.PICKUP_PROTECTED_HEAVY)) return PotentialCrime.HEAVY;
         if (target.is(Thief.Tags.EntityTypes.PICKUP_PROTECTED_MEDIUM)) return PotentialCrime.MEDIUM;

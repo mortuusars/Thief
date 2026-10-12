@@ -120,7 +120,7 @@ public class ThiefCommand {
                 witness.addEffect(new MobEffectInstance(MobEffects.GLOWING, 3));
             }
 
-            double radius = Config.Server.WITNESS_MAX_DISTANCE.get() * Stealth.getVisibility(player);
+            double radius = Config.Synced.WITNESS_MAX_DISTANCE.get() * Stealth.getVisibility(player);
             int particles = 64; // number of particles in the ring
 
             for (int i = 0; i < particles; i++) {

@@ -23,7 +23,7 @@ public class Witness {
 
         double visibility = Stealth.getVisibility(criminal);
 
-        int radius = Config.Server.WITNESS_MAX_DISTANCE.get();
+        int radius = Config.Synced.WITNESS_MAX_DISTANCE.get();
         AABB crimeScene = new AABB(criminal.blockPosition()).inflate(radius, radius * 0.5f, radius);
 
         return criminal.level().getEntitiesOfClass(entityClass, crimeScene)
@@ -36,10 +36,10 @@ public class Witness {
         if (!entity.is(Thief.Tags.EntityTypes.WITNESSES)) return false;
         if (entity instanceof IronGolem golem && golem.isPlayerCreated()) return false;
         float distance = entity.distanceTo(criminal);
-        if (distance <= Config.Server.WITNESS_ALWAYS_NOTICE_DISTANCE.get() / 2.0) return true; // Too close. Always hears or sees the crime.
+        if (distance <= Config.Synced.WITNESS_ALWAYS_NOTICE_DISTANCE.get() / 2.0) return true; // Too close. Always hears or sees the crime.
         if (entity.isSleeping()) return false; // Cannot hear the crime.
-        if (distance <= Config.Server.WITNESS_ALWAYS_NOTICE_DISTANCE.get()) return true; // Hears or sees if not sleeping.
-        if (distance > Config.Server.WITNESS_MAX_DISTANCE.get() * visibility) return false;
+        if (distance <= Config.Synced.WITNESS_ALWAYS_NOTICE_DISTANCE.get()) return true; // Hears or sees if not sleeping.
+        if (distance > Config.Synced.WITNESS_MAX_DISTANCE.get() * visibility) return false;
         return entity.hasLineOfSight(criminal);
     }
 }

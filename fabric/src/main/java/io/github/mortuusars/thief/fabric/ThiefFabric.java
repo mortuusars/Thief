@@ -28,7 +28,7 @@ public class ThiefFabric implements ModInitializer {
     public void onInitialize() {
         Thief.init();
 
-        ConfigRegistry.INSTANCE.register(Thief.ID, ModConfig.Type.SERVER, Config.Server.SPEC);
+        ConfigRegistry.INSTANCE.register(Thief.ID, ModConfig.Type.SERVER, Config.Synced.SPEC);
         ConfigRegistry.INSTANCE.register(Thief.ID, ModConfig.Type.CLIENT, Config.Client.SPEC);
 
         CommandRegistrationCallback.EVENT.register(CommonEvents::registerCommands);

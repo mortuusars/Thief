@@ -24,7 +24,7 @@ public class BedBlockMixin {
     private boolean onUseWithoutItem(AbstractBedBlock instance, Level level, BlockPos pos, Operation<Boolean> original, @Local(argsOnly = true) Player player) {
         if (original.call(instance, level, pos)) {
             if (level instanceof ServerLevel serverLevel) {
-                Config.Server.CRIME_FOR_KICKING_VILLAGER_OUT_OF_BED.get().getCrime().ifPresent(crime -> {
+                Config.Synced.CRIME_FOR_KICKING_VILLAGER_OUT_OF_BED.get().getCrime().ifPresent(crime -> {
                     if (!level.getEntitiesOfClass(Villager.class, new AABB(pos), LivingEntity::isSleeping).isEmpty()) {
                         crime.commit(serverLevel, player, pos);
                     }

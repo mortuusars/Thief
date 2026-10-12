@@ -32,13 +32,13 @@ public class CommonEvents {
         }
 
         ItemStack item = player.getItemInHand(hand);
-        if ((!Config.Server.REQUIRES_SNEAK.get() || player.isSecondaryUseActive()) && canGift(serverPlayer, villager, item)) {
+        if ((!Config.Synced.REQUIRES_SNEAK.get() || player.isSecondaryUseActive()) && canGift(serverPlayer, villager, item)) {
             ItemStack gift = item.split(1);
 
             villager.getGossips().add(player.getUUID(), GossipType.MINOR_POSITIVE,
-                    Config.Server.GIFTS_MINOR_POSITIVE_INCREASE.get());
+                    Config.Synced.GIFTS_MINOR_POSITIVE_INCREASE.get());
             villager.getGossips().remove(player.getUUID(), GossipType.MINOR_NEGATIVE,
-                    Config.Server.GIFTS_MINOR_NEGATIVE_REDUCTION.get());
+                    Config.Synced.GIFTS_MINOR_NEGATIVE_REDUCTION.get());
 
             // Calm down panicking villager
             if (villager.getBrain().isActive(Activity.PANIC) && villager.getPlayerReputation(player) > -60) {
@@ -70,7 +70,7 @@ public class CommonEvents {
     }
 
     public static boolean canGift(ServerPlayer player, Villager villager, ItemStack item) {
-        if (!Config.Server.GIFTS_ENABLED.get()) return false;
+        if (!Config.Synced.GIFTS_ENABLED.get()) return false;
         if (!item.is(Thief.Tags.Items.VILLAGER_GIFTS)) return false;
         int minorPositiveRep = villager.getGossips().getReputation(player.getUUID(), gossipType -> gossipType == GossipType.MINOR_POSITIVE);
         int minorNegativeRep = villager.getGossips().getReputation(player.getUUID(), gossipType -> gossipType == GossipType.MINOR_NEGATIVE);

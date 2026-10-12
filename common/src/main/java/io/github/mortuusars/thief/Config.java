@@ -9,7 +9,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  * Using ForgeConfigApiPort on fabric allows using forge config in both environments and without extra dependencies on forge.
  */
 public class Config {
-    public static class Server {
+    public static class Synced {
         public static final ModConfigSpec SPEC;
 
         // Crimes

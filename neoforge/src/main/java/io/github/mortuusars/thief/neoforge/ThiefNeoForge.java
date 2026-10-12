@@ -16,7 +16,7 @@ public class ThiefNeoForge {
     public ThiefNeoForge(ModContainer container) {
         Thief.init();
 
-        container.registerConfig(ModConfig.Type.SERVER, Config.Server.SPEC);
+        container.registerConfig(ModConfig.Type.SYNCED, Config.Synced.SPEC);
         container.registerConfig(ModConfig.Type.CLIENT, Config.Client.SPEC);
 
         @Nullable IEventBus modEventBus = container.getEventBus();
