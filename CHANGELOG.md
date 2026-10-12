@@ -2,6 +2,7 @@
 
 ## 1.2.8 - 2026-10-12
 - [NeoForge] Compatibility with NeoForge 26.3.0.76+
+- +Hotfix - reuploaded with correct version
 
 ## 1.2.7 - 2026-09-22
 - Player-made Iron Golems no longer counted as witnesses
