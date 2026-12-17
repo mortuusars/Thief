@@ -8,7 +8,7 @@ import org.jspecify.annotations.NonNull;
 
 public class VillagerReputationTooltipElement implements HudElement {
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, @NonNull DeltaTracker deltaTracker) {
-        VillagerReputationTooltip.extract(graphics, deltaTracker);
+    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
+        VillagerReputationTooltip.extract(graphics);
     }
 }

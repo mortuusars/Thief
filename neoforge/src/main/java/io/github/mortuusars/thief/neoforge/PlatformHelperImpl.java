@@ -9,16 +9,11 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.NeoForge;
 
 import java.util.List;
 
 public class PlatformHelperImpl {
-    public static boolean isModLoaded(String modId) {
-        return ModList.get().isLoaded(modId);
-    }
-
     public static void fireCrimeCommitedEvent(LivingEntity criminal, Crime crime, List<LivingEntity> witnesses) {
         NeoForge.EVENT_BUS.post(new CrimeCommitedEvent(criminal, crime, witnesses));
     }

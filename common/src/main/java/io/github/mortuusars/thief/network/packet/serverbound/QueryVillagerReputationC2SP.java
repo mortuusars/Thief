@@ -1,8 +1,8 @@
 package io.github.mortuusars.thief.network.packet.serverbound;
 
+import io.github.mortuusars.mortaar.network.Packets;
+import io.github.mortuusars.mortaar.network.packet.Packet;
 import io.github.mortuusars.thief.Thief;
-import io.github.mortuusars.thief.network.Packets;
-import io.github.mortuusars.thief.network.packet.Packet;
 import io.github.mortuusars.thief.network.packet.clientbound.VillagerGossipsS2CP;
 import io.github.mortuusars.thief.network.packet.clientbound.VillagerReputationS2CP;
 import net.minecraft.network.FriendlyByteBuf;

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.8 - 2026-12-17
+- Port to 26.4
+- Bundled Mortaar library with the mod
+  - Mortaar is a library mod that will be used to aid in mod development and reduce code duplication
+  - As a player, you will not see any difference, apart from an additional mod in the mod menu
+
 ## 1.2.8 - 2026-10-12
 - [NeoForge] Compatibility with NeoForge 26.3.0.76+
 - +Hotfix - reuploaded with correct version

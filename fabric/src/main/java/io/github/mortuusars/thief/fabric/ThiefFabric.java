@@ -1,12 +1,11 @@
 package io.github.mortuusars.thief.fabric;
 
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import io.github.mortuusars.thief.Config;
 import io.github.mortuusars.thief.Thief;
 import io.github.mortuusars.thief.event.CommonEvents;
 import io.github.mortuusars.thief.event.ServerEvents;
-import io.github.mortuusars.thief.network.fabric.FabricC2SPackets;
-import io.github.mortuusars.thief.network.fabric.FabricS2CPackets;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
@@ -17,7 +16,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
-import net.neoforged.fml.config.ModConfig;
 import org.jetbrains.annotations.Nullable;
 
 public class ThiefFabric implements ModInitializer {
@@ -28,7 +26,7 @@ public class ThiefFabric implements ModInitializer {
     public void onInitialize() {
         Thief.init();
 
-        ConfigRegistry.INSTANCE.register(Thief.ID, ModConfig.Type.SERVER, Config.Synced.SPEC);
+        ConfigRegistry.INSTANCE.register(Thief.ID, ModConfig.Type.SYNCED, Config.Synced.SPEC);
         ConfigRegistry.INSTANCE.register(Thief.ID, ModConfig.Type.CLIENT, Config.Client.SPEC);
 
         CommandRegistrationCallback.EVENT.register(CommonEvents::registerCommands);
@@ -56,10 +54,5 @@ public class ThiefFabric implements ModInitializer {
                 ServerEvents.onEntityKilled(player, entity, damageSource);
             }
         });
-
-        Thief.Stats.register();
-
-        FabricC2SPackets.register();
-        FabricS2CPackets.register();
     }
 }

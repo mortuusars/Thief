@@ -14,10 +14,6 @@ import net.minecraft.world.item.ItemStack;
 import java.util.List;
 
 public class PlatformHelperImpl {
-    public static boolean isModLoaded(String modId) {
-        return FabricLoader.getInstance().isModLoaded(modId);
-    }
-
     public static void fireCrimeCommitedEvent(LivingEntity criminal, Crime crime, List<LivingEntity> witnesses) {
         CrimeCommitedCallback.EVENT.invoker().crimeCommited(criminal, crime, witnesses);
     }

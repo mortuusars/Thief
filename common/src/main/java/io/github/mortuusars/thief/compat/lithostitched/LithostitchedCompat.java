@@ -9,11 +9,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Iterator;
 
 public class LithostitchedCompat {
-    public static StructureStart getStructureWithPieceAt(ServerLevel level, BlockPos pos, TagKey<Structure> structureTag) {
+    public static @Nullable StructureStart getStructureWithPieceAt(ServerLevel level, BlockPos pos, TagKey<Structure> structureTag) {
         Registry<Structure> registry = level.registryAccess().lookupOrThrow(Registries.STRUCTURE);
         int sectionX = SectionPos.blockToSectionCoord(pos.getX());
         int sectionZ = SectionPos.blockToSectionCoord(pos.getZ());
@@ -30,7 +31,7 @@ public class LithostitchedCompat {
         StructureStart structureStart;
         do {
             if (!structures.hasNext()) {
-                return StructureStart.INVALID_START;
+                return null;
             }
             structureStart = structures.next();
         } while (!level.structureManager().structureHasPieceAt(pos, structureStart));

@@ -23,7 +23,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.village.ReputationEventType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 
 import java.util.Collections;
@@ -74,9 +76,9 @@ public enum Crime implements ReputationEventType, StringRepresentable {
 
     public Identifier getStat() {
         return switch (this) {
-            case LIGHT -> Thief.Stats.CAUGHT_COMMITING_LIGHT_CRIMES;
-            case MEDIUM -> Thief.Stats.CAUGHT_COMMITING_MEDIUM_CRIMES;
-            case HEAVY -> Thief.Stats.CAUGHT_COMMITING_HEAVY_CRIMES;
+            case LIGHT -> Thief.Stats.CAUGHT_COMMITING_LIGHT_CRIMES.get();
+            case MEDIUM -> Thief.Stats.CAUGHT_COMMITING_MEDIUM_CRIMES.get();
+            case HEAVY -> Thief.Stats.CAUGHT_COMMITING_HEAVY_CRIMES.get();
         };
     }
 
@@ -140,10 +142,11 @@ public enum Crime implements ReputationEventType, StringRepresentable {
     }
 
     public static boolean isInProtectedStructure(ServerLevel level, BlockPos pos) {
-        if (Mods.LITHOSTITCHED.isLoaded()) {
-            return LithostitchedCompat.getStructureWithPieceAt(level, pos, Thief.Tags.Structures.PROTECTED).isValid();
-        }
-        return level.structureManager().getStructureWithPieceAt(pos, Thief.Tags.Structures.PROTECTED).isValid();
+        @Nullable StructureStart structureStart = Mods.LITHOSTITCHED.isLoaded()
+              ? LithostitchedCompat.getStructureWithPieceAt(level, pos, Thief.Tags.Structures.PROTECTED)
+              : level.structureManager().getStructureWithPieceAt(pos, Thief.Tags.Structures.PROTECTED);
+
+        return structureStart != null && !structureStart.getPieces().isEmpty();
     }
 
     // --

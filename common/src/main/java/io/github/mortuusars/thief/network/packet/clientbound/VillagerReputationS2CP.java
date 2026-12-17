@@ -1,8 +1,8 @@
 package io.github.mortuusars.thief.network.packet.clientbound;
 
+import io.github.mortuusars.mortaar.network.packet.Packet;
 import io.github.mortuusars.thief.Thief;
-import io.github.mortuusars.thief.network.handler.ClientPacketsHandler;
-import io.github.mortuusars.thief.network.packet.Packet;
+import io.github.mortuusars.thief.client.VillagerReputationTooltip;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -29,7 +29,13 @@ public record VillagerReputationS2CP(int villagerId, int reputation) implements 
 
     @Override
     public boolean handle(PacketFlow direction, Player player) {
-        ClientPacketsHandler.receiveVillagerReputation(this);
+        Client.receiveVillagerReputation(this);
         return true;
+    }
+
+    public static class Client {
+        public static void receiveVillagerReputation(VillagerReputationS2CP packet) {
+            VillagerReputationTooltip.updateReputation(packet.villagerId(), packet.reputation());
+        }
     }
 }

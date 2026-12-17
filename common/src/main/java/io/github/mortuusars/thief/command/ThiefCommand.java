@@ -9,6 +9,7 @@ import io.github.mortuusars.thief.world.Reputation;
 import io.github.mortuusars.thief.world.Witness;
 import io.github.mortuusars.thief.world.stealth.Stealth;
 import net.minecraft.ChatFormatting;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -28,7 +29,7 @@ public class ThiefCommand {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("thief")
-                .requires((stack) -> stack.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("debug")
                         .then(Commands.literal("is_in_protected_structure")
                                 .executes(ThiefCommand::isInProtectedStructure))

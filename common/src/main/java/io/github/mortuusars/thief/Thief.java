@@ -1,11 +1,14 @@
 package io.github.mortuusars.thief;
 
 import com.mojang.logging.LogUtils;
+import io.github.mortuusars.mortaar.Register;
+import io.github.mortuusars.mortaar.Registrar;
 import io.github.mortuusars.thief.advancement.trigger.CrimeCommitedTrigger;
 import io.github.mortuusars.thief.advancement.trigger.GuardAttacksCriminalTrigger;
 import io.github.mortuusars.thief.advancement.trigger.VillagerGiftTrigger;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
+import io.github.mortuusars.thief.network.packet.clientbound.VillagerGossipsS2CP;
+import io.github.mortuusars.thief.network.packet.clientbound.VillagerReputationS2CP;
+import io.github.mortuusars.thief.network.packet.serverbound.QueryVillagerReputationC2SP;
 import net.minecraft.resources.Identifier;
 import net.minecraft.stats.StatFormatter;
 import net.minecraft.tags.TagKey;
@@ -15,16 +18,22 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import org.slf4j.Logger;
 
-import java.util.HashMap;
-import java.util.Map;
 import java.util.function.Supplier;
 
 public class Thief {
     public static final String ID = "thief";
     public static final Logger LOGGER = LogUtils.getLogger();
 
+    public static final Registrar REGISTRAR = Register.registrar(ID);
+
     public static void init() {
         CriteriaTriggers.init();
+        Stats.init();
+
+        Register.serverboundPacket(QueryVillagerReputationC2SP.TYPE, QueryVillagerReputationC2SP.STREAM_CODEC);
+
+        Register.clientboundPacket(VillagerGossipsS2CP.TYPE, VillagerGossipsS2CP.STREAM_CODEC);
+        Register.clientboundPacket(VillagerReputationS2CP.TYPE, VillagerReputationS2CP.STREAM_CODEC);
     }
 
     /**
@@ -34,37 +43,27 @@ public class Thief {
         return Identifier.fromNamespaceAndPath(ID, path);
     }
 
-    public static class Stats {
-        public static final Map<Identifier, StatFormatter> STATS = new HashMap<>();
-
-        public static final Identifier CAUGHT_COMMITING_LIGHT_CRIMES =
-              register(identifier("caught_commiting_light_crimes"), StatFormatter.DEFAULT);
-        public static final Identifier CAUGHT_COMMITING_MEDIUM_CRIMES =
-              register(identifier("caught_commiting_medium_crimes"), StatFormatter.DEFAULT);
-        public static final Identifier CAUGHT_COMMITING_HEAVY_CRIMES =
-              register(identifier("caught_commiting_heavy_crimes"), StatFormatter.DEFAULT);
-
-        @SuppressWarnings("SameParameterValue")
-        private static Identifier register(Identifier location, StatFormatter formatter) {
-            STATS.put(location, formatter);
-            return location;
-        }
-
-        public static void register() {
-            STATS.forEach((location, formatter) -> {
-                Registry.register(BuiltInRegistries.CUSTOM_STAT, location, location);
-                net.minecraft.stats.Stats.CUSTOM.get(location, formatter);
-            });
-        }
-    }
-
     public static class CriteriaTriggers {
-        public static Supplier<CrimeCommitedTrigger> CRIME_COMMITED = Register.criterionTrigger("crime_committed", CrimeCommitedTrigger::new);
-        public static Supplier<VillagerGiftTrigger> VILLAGER_GIFT = Register.criterionTrigger("villager_gift", VillagerGiftTrigger::new);
-        public static Supplier<GuardAttacksCriminalTrigger> GUARD_ATTACKS_CRIMINAL = Register.criterionTrigger("guard_attacks_criminal", GuardAttacksCriminalTrigger::new);
+        public static Supplier<CrimeCommitedTrigger> CRIME_COMMITED =
+              REGISTRAR.criterionTrigger("crime_committed", CrimeCommitedTrigger::new);
+        public static Supplier<VillagerGiftTrigger> VILLAGER_GIFT =
+              REGISTRAR.criterionTrigger("villager_gift", VillagerGiftTrigger::new);
+        public static Supplier<GuardAttacksCriminalTrigger> GUARD_ATTACKS_CRIMINAL =
+              REGISTRAR.criterionTrigger("guard_attacks_criminal", GuardAttacksCriminalTrigger::new);
 
         public static void init() {
         }
+    }
+
+    public static class Stats {
+        public static final Supplier<Identifier> CAUGHT_COMMITING_LIGHT_CRIMES =
+              REGISTRAR.stat(identifier("caught_commiting_light_crimes"), StatFormatter.DEFAULT);
+        public static final Supplier<Identifier> CAUGHT_COMMITING_MEDIUM_CRIMES =
+              REGISTRAR.stat(identifier("caught_commiting_medium_crimes"), StatFormatter.DEFAULT);
+        public static final Supplier<Identifier> CAUGHT_COMMITING_HEAVY_CRIMES =
+              REGISTRAR.stat(identifier("caught_commiting_heavy_crimes"), StatFormatter.DEFAULT);
+
+        public static void init() { }
     }
 
     public static class Tags {

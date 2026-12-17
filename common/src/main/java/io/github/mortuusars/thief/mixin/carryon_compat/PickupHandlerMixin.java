@@ -1,6 +1,6 @@
 package io.github.mortuusars.thief.mixin.carryon_compat;
 
-// CarryOn is not on 26.1+ yet
+// CarryOn isn't out on the current version (at the time of writing this)
 //@Mixin(PickupHandler.class)
 public abstract class PickupHandlerMixin {
     /*@ModifyReturnValue(method = "tryPickupEntity", at = @At("RETURN"), require = 0)

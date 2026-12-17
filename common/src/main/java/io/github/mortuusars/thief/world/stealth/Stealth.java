@@ -34,7 +34,7 @@ public class Stealth {
         for (VisibilityModifier modifier : visibilityModifiers) {
             value = modifier.modify(criminal, value);
         }
-        return Mth.clamp(value, 0.0, 1.0);
+        return Math.clamp(value, 0.0, 1.0);
     }
 
     // --

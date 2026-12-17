@@ -1,11 +1,10 @@
 package io.github.mortuusars.thief.client;
 
+import io.github.mortuusars.mortaar.network.Packets;
 import io.github.mortuusars.thief.Config;
 import io.github.mortuusars.thief.Thief;
-import io.github.mortuusars.thief.network.Packets;
 import io.github.mortuusars.thief.network.packet.serverbound.QueryVillagerReputationC2SP;
 import io.github.mortuusars.thief.world.Reputation;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
@@ -29,7 +28,7 @@ public class VillagerReputationTooltip {
     private static int lastMajorPositive;
     private static int lastTrading;
 
-    public static boolean extract(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
+    public static boolean extract(GuiGraphicsExtractor guiGraphics) {
         if (!Config.Client.VILLAGER_REPUTATION_TOOLTIP_ENABLED.get()) {
             return false;
         }
@@ -82,7 +81,7 @@ public class VillagerReputationTooltip {
         int x = minecraft.getWindow().getGuiScaledWidth() / 2 + 8;
         int y = minecraft.getWindow().getGuiScaledHeight() / 2 - (int)(lines.size() / 2f * 9f);
         guiGraphics.setTooltipForNextFrame(minecraft.font, lines, x, y + 10);
-        guiGraphics.extractDeferredElements(0, 0, 0); // Renders the tooltip
+        guiGraphics.extractDeferredElements(); // Renders the tooltip
 
         return true;
     }

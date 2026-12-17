@@ -12,11 +12,6 @@ import java.util.List;
 
 public class PlatformHelper {
     @ExpectPlatform
-    public static boolean isModLoaded(String modId) {
-        throw new AssertionError();
-    }
-
-    @ExpectPlatform
     public static void fireCrimeCommitedEvent(LivingEntity criminal, Crime crime, List<LivingEntity> witnesses) {
         throw new AssertionError();
     }

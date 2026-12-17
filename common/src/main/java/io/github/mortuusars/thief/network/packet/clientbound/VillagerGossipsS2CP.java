@@ -1,8 +1,8 @@
 package io.github.mortuusars.thief.network.packet.clientbound;
 
+import io.github.mortuusars.mortaar.network.packet.Packet;
 import io.github.mortuusars.thief.Thief;
-import io.github.mortuusars.thief.network.handler.ClientPacketsHandler;
-import io.github.mortuusars.thief.network.packet.Packet;
+import io.github.mortuusars.thief.client.VillagerReputationTooltip;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -34,7 +34,14 @@ public record VillagerGossipsS2CP(int villagerId, int majorNegative, int minorNe
 
     @Override
     public boolean handle(PacketFlow direction, Player player) {
-        ClientPacketsHandler.receiveVillagerGossips(this);
+        Client.receiveVillagerGossips(this);
         return true;
+    }
+
+    public static class Client {
+        public static void receiveVillagerGossips(VillagerGossipsS2CP packet) {
+            VillagerReputationTooltip.updateGossips(packet.villagerId(), packet.majorNegative(), packet.minorNegative(),
+                  packet.minorPositive(), packet.majorPositive(), packet.trading());
+        }
     }
 }
